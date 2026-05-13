@@ -3,36 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Index</title>
-
-    <!--  External JavaScript File (Recommended) -->
-    <script src="scripts.js" defer></script>
-
-    <!--  Inline JavaScript (Less Recommended for larger projects) -->
-    <!-- <script>
-        // Example inline script:  You can put simple logic here.
-        console.log("Hello from the index page!");
-
-        // Example:  Change text on button click
-        document.getElementById("myButton").addEventListener("click", function() {
-            document.getElementById("greeting").textContent = "Button Clicked!";
-        });
-    </script> -->
-
+    <title>macOS Script Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome the 6.5.1/css/all.min.css">
+    <style>
+        body {
+            background-color: #f5f5f7;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .macos-gradient {
+            background: linear-gradient(135deg, #007AFF 0%, #00C6FF 100%);
+        }
+    </style>
 </head>
-<body>
+<body class="text-gray-900">
+    <!-- Hero Section -->
+    <header class="max-w-6xl mx-auto px-6 mb-12 text-center pt-12">
+        <h1 class="text-5xl font-bold tracking-tight mb-4">macOS Automation Hub</h1>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+            A curated collection of scripts to optimize your Mac experience. Fast, efficient, and completely transparent.
+        </p>
+    </header>
 
-    <h1>Welcome to My Simple Website</h1>
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-6 pb-20">
+        <!-- Search & Filter -->
+        <div class="flex flex-col md:flex-row gap-4 mb-8 justify-between items-center">
+            <div class="relative w-full md:w-96">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="search-input" placeholder="Search scripts..."
+                       class="w-full pl-11 pr-4 py-3 rounded-2xl border-none ring-1 ring-gray-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all glass-card">
+            </div>
+            <div class="flex gap-2 overflow-x-auto w-full md:w-auto" id="filter-buttons">
+                <button onclick="filterScripts('All')" class="filter-btn px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-medium shadow-md transition-all">All</button>
+                <button onclick="filterScripts('System')" class="filter-btn px-4 py-2 rounded-full glass-card text-sm font-medium hover:bg-white transition-all">System</button>
+                <button onclick="filterScripts('Network')" class="filter-btn px-4 py-2 rounded-full glass-card text-sm font-medium hover:bg-white transition-all">Network</button>
+                <button onclick="filterScripts('Productivity')" class="filter-btn px-4 py-2 rounded-full glass-card text-sm font-medium hover:bg-white transition-all">Productivity</button>
+            </div>
+        </div>
 
-    <p id="greeting">Hello, people of the world!</p>
+        <!-- Scripts Grid -->
+        <div id="scripts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards will be injected here by JS -->
+        </div>
+    </main>
 
-    <button id="myButton">Click Me</button>
+    <script>
+        const scripts = [
+            {
+                title: "System Optimizer",
+                description: "Clears cache, flushes DNS, and optimizes system launch agents for a snappier experience.",
+                category: "System",
+                icon: "fa-bolt",
+                color: "text-yellow-500",
+                folder: "optimizer"
+            },
+            {
+                title: "Network Reset",
+                description: "Resets WiFi interface and clears network configurations to fix connectivity issues.",
+                category: "Network",
+                icon: "fa-wifi",
+                color: "text-blue-500",
+                folder: "net_reset"
+            },
+            {
+                title: "Window Tiler",
+                description: "Custom tiling script to organize active windows across multiple monitors.",
+                category: "Productivity",
+                icon: "fa-columns",
+                color: "text-purple-500",
+                folder: "tiler"
+            },
+            {
+                title: "Backup Manager",
+                description: "Automated time-machine style backup for specific project directories.",
+                category: "System",
+                icon: "fa-cloud-upload-alt",
+                color: "text-green-500",
+                folder: "backup"
+            },
+            {
+                title: "App Cleanup",
+                description: "Deep scans and removes leftover files after uninstalling third-party apps.",
+                category: "System",
+                icon: "fa-trash-alt",
+                color: "text-red-500",
+                folder: "cleanup"
+            },
+            {
+                title: "Dev Setup",
+                description: "Installs Homebrew, essential CLI tools, and configures your zsh environment.",
+                category: "Productivity",
+                icon: "fa-code",
+                color: "text-indigo-500",
+                folder: "dev_setup"
+            }
+        ];
 
+        function renderScripts(filteredList = scripts) {
+            const grid = document.getElementById('scripts-grid');
+            grid.innerHTML = filteredList.map(script => `
+                <div class="glass-card p-6 rounded-3xl flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 rounded-2xl bg-white shadow-sm ${script.color}">
+                            <i class="fas ${script.icon} text-2xl"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400 bg-gray-100 px-2 py-1 rounded-md">
+                            ${script.category}
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">${script.title}</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6 flex-grow">
+                        ${script.description}
+                    </p>
+                    <div class="flex gap-2">
+                        <button onclick="viewScript('${script.folder}')"
+                                class="flex-1 bg-gray-900 text-white py-2.5 rounded-xl text-sm font-medium hover:bg-gray-800 transition-all active:scale-95 flex items-center justify-center gap-2">
+                            <i class="fas fa-eye text-[10px]"></i> View
+                        </button>
+                        <a href="scripts/${script.folder}/script.sh" download
+                           class="px-3 py-2.5 rounded-xl border border-gray-200 glass-card hover:bg-white transition-all flex items-center justify-center">
+                            <i class="fas fa-download text-gray-400"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
 
-    <!--  Optional:  More HTML elements to interact with -->
-    <div id="container">
-        <!-- Content goes here -->
-    </div>
+        function filterScripts(category) {
+            // Update button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                btn.classList.add('glass-card', 'text-gray-600');
+            });
+            event.target.classList.remove('glass-card', 'text-gray-600');
+            event.target.classList.add('bg-blue-600', 'text-white', 'shadow-md');
 
+            if (category === 'All') {
+                renderScripts(scripts);
+            } else {
+                const filtered = scripts.filter(s => s.category === category);
+                renderScripts(filtered);
+            }
+        }
+
+        function viewScript(folder) {
+            window.location.href = `scripts/${folder}/viewer.html`;
+        }
+
+        // Search functionality
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = scripts.filter(s =>
+                s.title.toLowerCase().includes(term) ||
+                s.description.toLowerCase().includes(term)
+            );
+            renderScripts(filtered);
+        });
+
+        renderScripts();
+    </script>
 </body>
 </html>
