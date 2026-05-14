@@ -1,4 +1,4 @@
-# 🚀 macOS Script Portal
+#  macOS Script Portal
 
 A modern, minimal dashboard for organizing and managing macOS automation scripts. This portal provides a clean interface to browse, view, and download shell scripts designed to optimize and customize the Mac experience.
 
